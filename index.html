@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Магия свечей и браслетов</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(180deg, #f7f3ff, #ffffff);
+      color: #3b2b4a;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 10px 20px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      margin: 0;
+      color: #5a2d82;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 400;
+      margin-top: 8px;
+      color: #7a5a8c;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(90, 45, 130, 0.1);
+    }
+
+    .question {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #4a355e;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 12px;
+      background: #efe6ff;
+      color: #4a2c6a;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #dcc8ff;
+    }
+
+    .result {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #f5edff;
+    }
+
+    .cta {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta a {
+      text-decoration: none;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .tg {
+      background: #5a2d82;
+      color: white;
+    }
+
+    .tg:hover {
+      background: #452066;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Магия свечей и браслетов</h1>
+      <h2>Найди свою свечу по текущему состоянию</h2>
+    </header>
+
+    <div class="card" id="quiz">
+      <div class="question">Как ты себя сейчас ощущаешь?</div>
+
+      <button onclick="showResult('очищение')">Тяжело, будто всё застыло</button>
+      <button onclick="showResult('любовь')">Хочется любви и тепла</button>
+      <button onclick="showResult('деньги')">Финансово тревожно</button>
+      <button onclick="showResult('защита')">Нужно спокойствие и защита</button>
+    </div>
+
+    <div class="result" id="result">
+      <h3 id="resultText"></h3>
+      <p>Это твоя энергия сейчас. Свеча поможет мягко выровнять состояние и вернуть внутреннюю опору.</p>
+
+      <div class="cta">
+        <a class="tg" href="https://t.me/Irina_Badaeva">Записаться к Ирине</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showResult(type) {
+      let text = '';
+
+      if (type === 'очищение') text = 'Тебе нужна свеча очищения';
+      if (type === 'любь') text = 'Тебе нужна свеча любви';
+      if (type === 'деньги') text = 'Тебе нужна денежная свеча';
+      if (type === 'защита') text = 'Тебе нужна свеча защиты';
+
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('resultText').innerText = text;
+    }
+  </script>
+
+</body>
+</html>
